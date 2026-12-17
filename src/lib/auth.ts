@@ -8,6 +8,7 @@ import { eq } from "drizzle-orm"
 
 import { createDb } from "../db/client"
 import { schema } from "../db/schema"
+import { ac, roles } from "./auth-permissions"
 
 export const db = createDb(env.DB)
 
@@ -38,7 +39,7 @@ const authOptions = {
       await promoteConfiguredAdmin(user.id)
     }),
   },
-  plugins: [organization(), admin()],
+  plugins: [organization(), admin({ ac, roles, defaultRole: "user", adminRoles: ["admin"] })],
 } satisfies BetterAuthOptions
 
 export const auth = betterAuth({

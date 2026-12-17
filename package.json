@@ -8,6 +8,7 @@
     "preview": "alchemy dev --env-file .dev.vars",
     "astro": "astro",
     "deploy": "alchemy deploy",
+    "deploy:prod": "alchemy deploy --stage prod --env-file .env",
     "plan": "alchemy plan --env-file .dev.vars",
     "destroy": "alchemy destroy",
     "backfill-qr-public-projection": "vp exec tsx scripts/backfill-qr-public-projection.ts",
